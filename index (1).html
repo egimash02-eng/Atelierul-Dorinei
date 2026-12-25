@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E11D48" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Atelierul Dorinei" />
+  <title>Atelierul Dorinei ✨</title>
+  <style>
+    :root {
+      --bg-base: #FFFDFB;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --black: #18181B;
+      --red: #E11D48;
+      --red-soft: #FFE4E6;
+      --rosegold: #D48C70;
+      --rosegold-light: #F6DFD6;
+      --rosegold-dark: #B56B50;
+      --silver: #E2E8F0;
+      --silver-dark: #94A3B8;
+      --text-muted: #52525B;
+      --shadow: 0 10px 25px -5px rgba(212, 140, 112, 0.18), 0 4px 10px -2px rgba(24, 24, 27, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--black);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(246, 223, 214, 0.65) 0%, transparent 28%),
+        radial-gradient(circle at 88% 22%, rgba(255, 228, 230, 0.65) 0%, transparent 30%),
+        radial-gradient(circle at 20% 80%, rgba(226, 232, 240, 0.55) 0%, transparent 32%),
+        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-width='1.8'%3E%3Ccircle cx='35' cy='35' r='14' stroke='%23D48C70' stroke-opacity='0.34'/%3E%3Ccircle cx='30' cy='31' r='1.5' fill='%23D48C70' fill-opacity='0.38'/%3E%3Ccircle cx='40' cy='31' r='1.5' fill='%23D48C70' fill-opacity='0.38'/%3E%3Cpath d='M29 38 Q35 44 41 38' stroke='%23E11D48' stroke-opacity='0.34' stroke-linecap='round'/%3E%3Cpath d='M130 32 C130 27 123 27 123 32 C123 38 130 42 130 42 C130 42 137 38 137 32 C137 27 130 27 130 32 Z' stroke='%23E11D48' stroke-opacity='0.26'/%3E%3Cpath d='M90 65 L92 71 L98 73 L92 75 L90 81 L88 75 L82 73 L88 71 Z' stroke='%23D48C70' stroke-opacity='0.35'/%3E%3Ccircle cx='140' cy='125' r='13' stroke='%2394A3B8' stroke-opacity='0.35'/%3E%3Ccircle cx='135' cy='121' r='1.4' fill='%2394A3B8' fill-opacity='0.38'/%3E%3Ccircle cx='145' cy='121' r='1.4' fill='%2394A3B8' fill-opacity='0.38'/%3E%3Cpath d='M134 128 Q140 133 146 128' stroke='%23D48C70' stroke-opacity='0.38' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='135' r='4' stroke='%2318181B' stroke-opacity='0.15'/%3E%3Ccircle cx='54' cy='135' r='4' stroke='%2318181B' stroke-opacity='0.15'/%3E%3Cpath d='M45 132 L56 118 M51 132 L40 118' stroke='%23E11D48' stroke-opacity='0.24' stroke-linecap='round'/%3E%3Ccircle cx='85' cy='22' r='2' fill='%23D48C70' fill-opacity='0.3'/%3E%3Ccircle cx='22' cy='85' r='2.5' fill='%23E11D48' fill-opacity='0.22'/%3E%3Ccircle cx='160' cy='75' r='2' fill='%2394A3B8' fill-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E");
+      min-height: 100vh;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 14px 12px 6px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--black), #27272A);
+      color: #FFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      border: 1.5px solid var(--rosegold);
+      box-shadow: 0 4px 12px rgba(24,24,27,0.12);
+    }
+
+    h1 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      margin: 10px 0 8px;
+      background: linear-gradient(135deg, var(--black) 15%, var(--red) 60%, var(--rosegold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .mood-banner {
+      position: relative;
+      background: linear-gradient(135deg, #FFF5F5 0%, #FDF2EE 50%, #F8FAFC 100%);
+      border: 2px dashed var(--rosegold);
+      border-radius: 22px;
+      padding: 14px 18px;
+      margin: 10px auto 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      animation: floatBanner 3.8s ease-in-out infinite;
+    }
+
+    @keyframes floatBanner {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .mood-emoji {
+      font-size: 2rem;
+      filter: drop-shadow(0 3px 6px rgba(225,29,72,0.2));
+      animation: wiggle 2.6s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.12); }
+    }
+
+    .mood-text-wrap { text-align: left; }
+
+    .mood-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mood-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--silver);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--black);
+    }
+
+    .badge-count {
+      background: var(--rosegold-light);
+      color: var(--rosegold-dark);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--silver);
+      background: #FFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--rosegold);
+      box-shadow: 0 0 0 3px rgba(212, 140, 112, 0.2);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), #BE123C);
+      color: #FFF;
+      box-shadow: 0 6px 15px rgba(225, 29, 72, 0.28);
+    }
+
+    .btn-rosegold {
+      background: linear-gradient(135deg, var(--rosegold), var(--rosegold-dark));
+      color: #FFF;
+      box-shadow: 0 6px 15px rgba(212, 140, 112, 0.3);
+      width: 100%;
+      padding: 14px;
+      font-size: 1.02rem;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: #FFF;
+      border: 1.5px solid var(--rosegold);
+    }
+
+    .btn-outline {
+      background: #FFF;
+      color: var(--black);
+      border: 1.5px solid var(--silver);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #FFF;
+      border: 1.5px solid var(--silver);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--black);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .chip.selected {
+      background: linear-gradient(135deg, var(--black), #27272A);
+      color: #FFF;
+      border-color: var(--rosegold);
+      box-shadow: 0 4px 10px rgba(24, 24, 27, 0.18);
+    }
+
+    .chip .chip-del {
+      margin-left: 2px;
+      font-size: 0.8rem;
+      opacity: 0.55;
+      padding: 0 3px;
+    }
+
+    .chip.selected .chip-del { color: var(--rosegold-light); opacity: 0.9; }
+
+    .idea-card {
+      background: #FFF;
+      border: 1.5px solid var(--rosegold-light);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      transition: transform 0.15s;
+      cursor: pointer;
+    }
+
+    .idea-card:hover { transform: translateY(-2px); border-color: var(--rosegold); }
+
+    .idea-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .idea-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--black);
+      margin: 0 0 6px;
+    }
+
+    .idea-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .tag {
+      background: var(--red-soft);
+      color: var(--red);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .tag-silver {
+      background: #F1F5F9;
+      color: #475569;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #FFFDFB;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      border-radius: 26px 26px 0 0;
+      padding: 20px;
+      overflow-y: auto;
+      border-top: 3px solid var(--rosegold);
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.18);
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #FFF;
+      border: 1.5px solid var(--silver);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-item.done {
+      background: #F8FAFC;
+      border-color: var(--rosegold);
+      opacity: 0.72;
+    }
+
+    .step-item.done .step-text { text-decoration: line-through; }
+
+    .step-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--rosegold-dark));
+      color: #FFF;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .step-item.done .step-num { background: var(--black); }
+
+    .tip-box {
+      background: linear-gradient(135deg, #FFF5F5, #FDF2EE);
+      border-left: 4px solid var(--red);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--silver);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 12px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 5px 12px;
+      border-radius: 12px;
+    }
+
+    .nav-btn.active {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .nav-icon { font-size: 1.3rem; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .journal-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 8px 0;
+      border: 1.5px solid var(--rosegold-light);
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: #FFF;
+      border: 1.5px solid var(--silver);
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+
+    .shop-item.bought span {
+      text-decoration: line-through;
+      color: var(--silver-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-pill">✂️ SPAȚIUL TĂU CREATIV ✨</div>
+      <h1>Atelierul Dorinei</h1>
+      <div class="mood-banner">
+        <div class="mood-emoji">😄</div>
+        <div class="mood-text-wrap">
+          <div class="mood-title">Calmează-ți Nervii! 🎨💖</div>
+          <div class="mood-sub">Respiră adânc, zâmbește și hai să meșterim ceva superb azi! ✨</div>
+        </div>
+        <div class="mood-emoji">🥰</div>
+      </div>
+    </header>
+
+    <!-- TAB 1: ATELIER & IDEI -->
+    <div id="tab-atelier" class="tab-pane active">
+      <div class="card">
+        <div class="section-title">
+          <span>🧺 Ce am prin casă acum</span>
+          <span class="badge-count" id="selected-count">0 selectate</span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:-4px; margin-bottom:12px;">
+          Adaugă orice obiect ai la îndemână și apasă pe cele pe care vrei să le folosești:
+        </p>
+        <div class="input-row">
+          <input type="text" id="new-material-input" placeholder="Ex: tub carton, borcan, dantelă, conuri..." />
+          <button class="btn btn-primary" onclick="addMaterial()">+ Adaugă</button>
+        </div>
+        <div class="chips-grid" id="materials-list"></div>
+      </div>
+
+      <button class="btn btn-rosegold" onclick="generateIdeas()" style="margin-bottom:16px;">
+        ✨ Generează Idei & Pași de Lucru
+      </button>
+
+      <div id="ideas-container"></div>
+    </div>
+
+    <!-- TAB 2: CREATIILE MELE -->
+    <div id="tab-jurnal" class="tab-pane">
+      <div class="card">
+        <div class="section-title">📖 Salvează o Creație sau Rețetă</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <input type="text" id="proj-title" placeholder="Numele creației (ex: Cutie cadou cu fundă)" />
+          <input type="text" id="proj-materials" placeholder="Obiecte folosite (ex: carton, lipici fierbinte, panglică)" />
+          <textarea id="proj-steps" rows="4" placeholder="Scrie pașii de lucru (câte un pas pe fiecare rând)..."></textarea>
+          <label class="btn btn-outline" style="justify-content:center; cursor:pointer;">
+            📷 Încarcă poză cu lucrarea (opțional)
+            <input type="file" accept="image/*" style="display:none;" onchange="previewPhoto(event)" />
+          </label>
+          <img id="photo-preview" class="journal-img" style="display:none;" alt="Previzualizare" />
+          <button class="btn btn-primary" onclick="saveCustomProject()">💖 Salvează în Colecția Mea</button>
+        </div>
+      </div>
+
+      <div id="saved-projects-list"></div>
+    </div>
+
+    <!-- TAB 3: CUMPARATURI -->
+    <div id="tab-shop" class="tab-pane">
+      <div class="card">
+        <div class="section-title">
+          <span>🛍️ Lista mea de materiale</span>
+          <span class="badge-count" id="shop-count">0</span>
+        </div>
+        <div class="input-row">
+          <input type="text" id="shop-input" placeholder="Ce mai trebuie cumpărat? (ex: batoane silicon)" />
+          <button class="btn btn-primary" onclick="addShopItem()">+ Adaugă</button>
+        </div>
+        <div id="shop-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUTORIAL MODAL -->
+  <div class="modal-backdrop" id="tutorial-modal" onclick="closeModal(event)">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="badge-count">✨ GHID PAS CU PAS</span>
+        <button class="btn btn-outline" onclick="forceCloseModal()">✕ Închide</button>
+      </div>
+      <h2 id="modal-title" style="font-size:1.3rem; font-weight:800; margin:6px 0 8px;"></h2>
+      <div id="modal-meta" class="idea-meta" style="margin-bottom:12px;"></div>
+      <div style="background:#F8FAFC; border-radius:12px; padding:10px 12px; margin-bottom:14px; font-size:0.88rem; border:1px solid var(--silver);">
+        <strong>🧰 Obiecte & Unelte necesare:</strong>
+        <div id="modal-materials" style="margin-top:4px; color:var(--text-muted);"></div>
+      </div>
+      <div style="font-weight:700; font-size:0.92rem; margin-bottom:8px;">👣 Apasă pe fiecare pas pe măsură ce lucrezi:</div>
+      <div id="modal-steps"></div>
+      <div id="modal-tip" class="tip-box"></div>
+      <div style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
+        <button class="btn btn-dark" style="flex:1;" onclick="saveGeneratedToJournal()">💖 Salvează în Jurnal</button>
+        <button class="btn btn-outline" style="flex:1;" onclick="sendMissingToShop()">🛍️ Pune materiale pe listă</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('atelier', this)">
+      <span class="nav-icon">🎨</span>
+      <span>Atelier & Idei</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('jurnal', this)">
+      <span class="nav-icon">💖</span>
+      <span>Creațiile Mele</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('shop', this)">
+      <span class="nav-icon">🛍️</span>
+      <span>Cumpărături</span>
+    </button>
+  </nav>
+
+  <script>
+    const DEFAULT_MATERIALS = [
+      "Hârtie colorată", "Carton", "Lipici fierbinte", "Panglică",
+      "Foarfecă", "Borcan de sticlă", "Tub de carton", "Sfoară de iută",
+      "Nasturi", "Perle / Mărgele", "Dantelă", "Conuri de brad"
+    ];
+
+    let materials = JSON.parse(localStorage.getItem("dorina_materials")) || DEFAULT_MATERIALS;
+    let selectedMaterials = new Set(["Carton", "Lipici fierbinte", "Hârtie colorată"]);
+    let savedProjects = JSON.parse(localStorage.getItem("dorina_projects")) || [];
+    let shopItems = JSON.parse(localStorage.getItem("dorina_shop")) || [
+      { text: "Batoane de silicon pentru pistolul de lipit", bought: false },
+      { text: "Carton auriu-roz și alb", bought: false }
+    ];
+    let currentIdea = null;
+    let uploadedPhotoBase64 = "";
+
+    const TEMPLATES = [
+      {
+        keywords: ["borcan", "sticlă", "dantelă", "sfoară", "panglică"],
+        title: "Suport Romantic de Lumânare / Vază Chic",
+        time: "20 min",
+        level: "Foarte ușor",
+        steps: [
+          "Spală și șterge bine borcanul de sticlă ca să fie complet uscat și fără urme.",
+          "Măsoară o bucată de dantelă, panglică sau sfoară de iută în jurul mijlocului borcanului.",
+          "Aplică un fir subțire de lipici fierbinte pe spatele panglicii și fixeaz-o strâns pe sticlă.",
+          "Adaugă o fundiță în față și lipește în centrul ei un nasture, o perlă sau o inimioară decupată din carton.",
+          "Pune o lumânare pastilă în interior sau câteva flori uscate."
+        ],
+        tip: "Folosește cât mai puțin lipici fierbinte pe dantelă, ca să nu treacă prin ochiurile materialului!"
+      },
+      {
+        keywords: ["tub", "carton", "hârtie"],
+        title: "Organizator Elegant pentru Birou & Pensule",
+        time: "30 min",
+        level: "Ușor",
+        steps: [
+          "Taie 3 sau 4 tuburi de carton la înălțimi diferite (de exemplu: 8 cm, 11 cm și 14 cm) pentru un efect în trepte.",
+          "Îmbracă fiecare tub în hârtie colorată sau decorativă, lipind marginile cu clei fierbinte.",
+          "Decupează o bază rotundă sau ovală din carton mai gros și îmbrac-o și pe ea în hârtie.",
+          "Lipește tuburile între ele pe verticală, apoi fixează-le bine pe baza de carton cu lipici fierbinte.",
+          "Decorează marginile superioare cu o panglică îngustă, sfoară sau mărgele."
+        ],
+        tip: "Îndoaie 1 cm din hârtia decorativă în interiorul tubului sus și jos pentru un finisaj curat, ca de magazin."
+      },
+      {
+        keywords: ["hârtie", "carton", "panglică", "cadou"],
+        title: "Cutie Cadou Tip Plic cu Sigiliu 3D",
+        time: "15 min",
+        level: "Foarte ușor",
+        steps: [
+          "Taie un pătrat din carton subțire sau hârtie groasă (ex. 20x20 cm).",
+          "Îndoaie toate cele 4 colțuri spre centru astfel încât să se suprapună ușor ca un plic.",
+          "Lipește doar cele 3 clapete de jos între ele cu un punct fin de clei fierbinte, lăsând clapeta de sus liberă.",
+          "Decupează o inimioară sau o floare din hârtie contrastantă și lipește-o pe clapeta de sus.",
+          "Leagă cutia cu o panglică subțire sau adaugă o perlă în mijlocul florii."
+        ],
+        tip: "Trasează liniile de îndoire cu dosul foarfecii înainte să pliezi cartonul — se va îndoi perfect drept!"
+      },
+      {
+        keywords: ["conuri", "carton", "sfoară", "nasturi", "perle"],
+        title: "Coroniță Decorativă de Perete sau Ușă",
+        time: "40 min",
+        level: "Mediu",
+        steps: [
+          "Decupează un inel din carton rezistent (diametru exterior ~25 cm, interior ~15 cm).",
+          "Înfășoară inelul complet în sfoară, panglică sau fâșii de hârtie creponată, fixând capetele cu clei fierbinte.",
+          "Aranjează pe inel decorațiunile alese (flori din hârtie, conuri, nasturi, fundițe) fără să le lipești încă, ca să vezi cum arată.",
+          "Lipește fiecare element pe rând cu lipici fierbinte, apăsând 5-10 secunde până se întărește.",
+          "Atașează o buclă din panglică în partea de sus pentru agățat."
+        ],
+        tip: "Dacă cartonul este subțire, lipește două inele unul peste altul ca să fie foarte rezistent."
+      }
+    ];
+
+    function saveState() {
+      localStorage.setItem("dorina_materials", JSON.stringify(materials));
+      localStorage.setItem("dorina_projects", JSON.stringify(savedProjects));
+      localStorage.setItem("dorina_shop", JSON.stringify(shopItems));
+    }
+
+    function renderMaterials() {
+      const container = document.getElementById("materials-list");
+      container.innerHTML = "";
+      materials.forEach((item, idx) => {
+        const isSelected = selectedMaterials.has(item);
+        const chip = document.createElement("div");
+        chip.className = "chip" + (isSelected ? " selected" : "");
+        chip.innerHTML = `<span>${isSelected ? "✓" : "+"} ${item}</span> <span class="chip-del" title="Șterge" onclick="deleteMaterial(event, ${idx})">✕</span>`;
+        chip.onclick = () => {
+          if (selectedMaterials.has(item)) selectedMaterials.delete(item);
+          else selectedMaterials.add(item);
+          renderMaterials();
+        };
+        container.appendChild(chip);
+      });
+      document.getElementById("selected-count").textContent = `${selectedMaterials.size} selectate`;
+    }
+
+    function addMaterial() {
+      const input = document.getElementById("new-material-input");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!materials.includes(val)) {
+        materials.unshift(val);
+      }
+      selectedMaterials.add(val);
+      input.value = "";
+      saveState();
+      renderMaterials();
+    }
+
+    document.getElementById("new-material-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") addMaterial();
+    });
+
+    function deleteMaterial(e, idx) {
+      e.stopPropagation();
+      const removed = materials[idx];
+      selectedMaterials.delete(removed);
+      materials.splice(idx, 1);
+      saveState();
+      renderMaterials();
+    }
+
+    function generateIdeas() {
+      const chosen = Array.from(selectedMaterials);
+      const container = document.getElementById("ideas-container");
+      if (chosen.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;">Bifează sau adaugă cel puțin un obiect mai sus ca să îți pregătesc pașii! ✨</div>`;
+        return;
+      }
+
+      const generated = [];
+      const mainItems = chosen.slice(0, 4).join(", ");
+      const firstItem = chosen[0];
+      const secondItem = chosen[1] || "lipici fierbinte";
+      const thirdItem = chosen[2] || "elemente decorative";
+
+      generated.push({
+        title: `Decorațiune Personalizată cu ${firstItem} & ${secondItem}`,
+        time: "25 min",
+        level: "Creativ & Ușor",
+        materials: chosen,
+        steps: [
+          `Pregătește masa de lucru și așază la îndemână toate obiectele selectate: ${mainItems}.`,
+          `Creează baza lucrării folosind ${firstItem} (curăță, decupează sau modelează forma dorită).`,
+          `Folosește ${secondItem} pentru a asambla și fixa structura principală cu atenție.`,
+          `Adaugă detalii de efect folosind ${thirdItem} pentru textură, culoare și contrast.`,
+          `Verifică toate lipiturile, îndepărtează firele fine de silicon și admiră rezultatul final!`
+        ],
+        tip: `Pentru un aspect de lux în culorile tale preferate, combină ${firstItem} cu un accent mic roșu sau auriu-roz.`
+      });
+
+      TEMPLATES.forEach(tpl => {
+        const matches = tpl.keywords.some(kw =>
+          chosen.some(c => c.toLowerCase().includes(kw))
+        );
+        if (matches) {
+          generated.push({
+            title: tpl.title,
+            time: tpl.time,
+            level: tpl.level,
+            materials: chosen,
+            steps: tpl.steps,
+            tip: tpl.tip
+          });
+        }
+      });
+
+      if (generated.length < 3) {
+        generated.push({
+          title: `Tablou 3D sau Felicitare în Relief cu ${firstItem}`,
+          time: "20 min",
+          level: "Foarte ușor",
+          materials: chosen,
+          steps: [
+            "Taie o bază dreptunghiulară sau pătrată dintr-o bucată mai fermă de carton sau hârtie.",
+            `Aranjează ${chosen.join(", ")} într-o compoziție armonioasă (în formă de inimă, buchet sau ramă).`,
+            "Lipește elementele în straturi cu lipici fierbinte pentru a crea efectul 3D.",
+            "Scrie un mesaj frumos sau adaugă o mică fundiță în colț."
+          ],
+          tip: "Dacă pui o picătură mai groasă de lipici fierbinte sub un element și aștepți 3 secunde înainte să-l așezi, vei obține un efect 3D superb!"
+        });
+      }
+
+      container.innerHTML = `<h3 style="margin: 6px 4px 10px; font-size:1.05rem;">✨ Idei pregătite pentru tine (apasă pentru pași):</h3>`;
+
+      generated.forEach((idea) => {
+        const card = document.createElement("div");
+        card.className = "idea-card";
+        card.innerHTML = `
+          <div class="idea-header">
+            <div>
+              <div class="idea-title">${idea.title}</div>
+              <div class="idea-meta">
+                <span class="tag">⏱️ ${idea.time}</span>
+                <span class="tag-silver">⭐ ${idea.level}</span>
+                <span class="tag-silver">📋 ${idea.steps.length} pași</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="padding:8px 12px; font-size:0.85rem;">Vezi pașii →</button>
+          </div>
+        `;
+        card.onclick = () => openTutorial(idea);
+        container.appendChild(card);
+      });
+    }
+
+    function openTutorial(idea) {
+      currentIdea = idea;
+      document.getElementById("modal-title").textContent = idea.title;
+      document.getElementById("modal-meta").innerHTML = `<span class="tag">⏱️ ${idea.time}</span> <span class="tag-silver">⭐ ${idea.level}</span>`;
+      document.getElementById("modal-materials").textContent = idea.materials.join(" • ");
+
+      const stepsEl = document.getElementById("modal-steps");
+      stepsEl.innerHTML = "";
+      idea.steps.forEach((stepText, i) => {
+        const div = document.createElement("div");
+        div.className = "step-item";
+        div.innerHTML = `<div class="step-num">${i + 1}</div> <div class="step-text" style="font-size:0.93rem; line-height:1.45;">${stepText}</div>`;
+        div.onclick = () => div.classList.toggle("done");
+        stepsEl.appendChild(div);
+      });
+
+      document.getElementById("modal-tip").innerHTML = `<strong>💡 Sfat de atelier:</strong> ${idea.tip}`;
+      document.getElementById("tutorial-modal").classList.add("open");
+    }
+
+    function closeModal(e) {
+      if (e.target.id === "tutorial-modal") forceCloseModal();
+    }
+
+    function forceCloseModal() {
+      document.getElementById("tutorial-modal").classList.remove("open");
+    }
+
+    function saveGeneratedToJournal() {
+      if (!currentIdea) return;
+      savedProjects.unshift({
+        title: currentIdea.title,
+        materials: currentIdea.materials.join(", "),
+        steps: currentIdea.steps,
+        photo: "",
+        date: new Date().toLocaleDateString("ro-RO")
+      });
+      saveState();
+      renderJournal();
+      forceCloseModal();
+      alert("💖 Proiectul a fost salvat în secțiunea «Creațiile Mele»!");
+    }
+
+    function sendMissingToShop() {
+      if (!currentIdea) return;
+      currentIdea.materials.forEach(m => {
+        if (!shopItems.some(s => s.text.toLowerCase() === m.toLowerCase())) {
+          shopItems.unshift({ text: m, bought: false });
+        }
+      });
+      saveState();
+      renderShop();
+      alert("🛍️ Materialele au fost adăugate în Lista de Cumpărături!");
+    }
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedPhotoBase64 = e.target.result;
+        const img = document.getElementById("photo-preview");
+        img.src = uploadedPhotoBase64;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCustomProject() {
+      const title = document.getElementById("proj-title").value.trim();
+      const mats = document.getElementById("proj-materials").value.trim();
+      const stepsRaw = document.getElementById("proj-steps").value.trim();
+      if (!title) {
+        alert("Scrie un nume pentru lucrarea ta! ✨");
+        return;
+      }
+      const steps = stepsRaw ? stepsRaw.split("\n").filter(s => s.trim() !== "") : ["Lucrare realizată manual în Atelierul Dorinei."];
+      savedProjects.unshift({
+        title,
+        materials: mats || "Materiale diverse",
+        steps,
+        photo: uploadedPhotoBase64,
+        date: new Date().toLocaleDateString("ro-RO")
+      });
+      document.getElementById("proj-title").value = "";
+      document.getElementById("proj-materials").value = "";
+      document.getElementById("proj-steps").value = "";
+      document.getElementById("photo-preview").style.display = "none";
+      uploadedPhotoBase64 = "";
+      saveState();
+      renderJournal();
+    }
+
+    function renderJournal() {
+      const list = document.getElementById("saved-projects-list");
+      if (savedProjects.length === 0) {
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">Încă nu ai salvat nicio creație. Adaugă prima ta idee sau salvează una din generator! 🎨</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      savedProjects.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const photoHtml = p.photo ? `<img src="${p.photo}" class="journal-img" alt="${p.title}" />` : "";
+        const stepsHtml = p.steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join("");
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <div style="font-size:0.75rem; color:var(--rosegold-dark); font-weight:700;">📅 ${p.date}</div>
+              <h3 style="margin:4px 0; font-size:1.1rem;">${p.title}</h3>
+            </div>
+            <button class="btn btn-outline" onclick="deleteProject(${idx})">🗑️</button>
+          </div>
+          ${photoHtml}
+          <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;"><strong>Materiale:</strong> ${p.materials}</p>
+          <ol style="padding-left:20px; font-size:0.9rem; margin:8px 0 0;">${stepsHtml}</ol>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function deleteProject(idx) {
+      savedProjects.splice(idx, 1);
+      saveState();
+      renderJournal();
+    }
+
+    function renderShop() {
+      const list = document.getElementById("shop-list");
+      document.getElementById("shop-count").textContent = shopItems.filter(i => !i.bought).length;
+      list.innerHTML = "";
+      shopItems.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "shop-item" + (item.bought ? " bought" : "");
+        div.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;" onclick="toggleShop(${idx})">
+            <input type="checkbox" ${item.bought ? "checked" : ""} style="width:18px; height:18px; accent-color:var(--red);" />
+            <span style="font-weight:600; font-size:0.95rem;">${item.text}</span>
+          </div>
+          <button class="btn btn-outline" style="padding:4px 9px;" onclick="deleteShop(${idx})">✕</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function addShopItem() {
+      const input = document.getElementById("shop-input");
+      const val = input.value.trim();
+      if (!val) return;
+      shopItems.unshift({ text: val, bought: false });
+      input.value = "";
+      saveState();
+      renderShop();
+    }
+
+    document.getElementById("shop-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") addShopItem();
+    });
+
+    function toggleShop(idx) {
+      shopItems[idx].bought = !shopItems[idx].bought;
+      saveState();
+      renderShop();
+    }
+
+    function deleteShop(idx) {
+      shopItems.splice(idx, 1);
+      saveState();
+      renderShop();
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    renderMaterials();
+    renderJournal();
+    renderShop();
+  </script>
+</body>
+</html>
