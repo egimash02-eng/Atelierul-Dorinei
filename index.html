@@ -464,6 +464,8 @@
 <body>
   <div class="container">
     <header>
+              <img src="./icon-192.png" alt="Logo AD" style="width:74px; height:74px; border-radius:20px; border:2px solid #D48C70; margin-bottom:8px;" /><br/>
+
       <div class="brand-pill">✂️ SPAȚIUL TĂU CREATIV ✨</div>
       <h1>Atelierul Dorinei</h1>
       <div class="mood-banner">
@@ -576,6 +578,12 @@
   </nav>
 
   <script>
+          if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+
     const DEFAULT_MATERIALS = [
       "Hârtie colorată", "Carton", "Lipici fierbinte", "Panglică",
       "Foarfecă", "Borcan de sticlă", "Tub de carton", "Sfoară de iută",
