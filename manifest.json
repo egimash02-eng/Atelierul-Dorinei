@@ -1,0 +1,23 @@
+{
+  "name": "Atelierul Dorinei",
+  "short_name": "Atelier AD",
+  "description": "Calmează-ți Nervii! Spațiul creativ al Dorinei pentru lucrări handmade.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFDFB",
+  "theme_color": "#E11D48",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
