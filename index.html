@@ -801,24 +801,37 @@
 
       const stepsEl = document.getElementById("modal-steps");
       stepsEl.innerHTML = "";
-        idea.steps.forEach((stepText, i) => {
+          function buildStepSVG(stepText, index) {
+    const t = stepText.toLowerCase();
+    let icon = '<circle cx="150" cy="60" r="24" fill="#fb7185" opacity="0.2"/><path d="M138 60l8 8 16-16" stroke="#e11d48" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    let label = "ETAPA " + (index + 1);
+    if (t.includes("taie") || t.includes("decup") || t.includes("măsoar") || t.includes("foarfec")) {
+      icon = '<circle cx="135" cy="48" r="10" stroke="#e11d48" stroke-width="3" fill="none"/><circle cx="135" cy="72" r="10" stroke="#e11d48" stroke-width="3" fill="none"/><line x1="143" y1="53" x2="175" y2="72" stroke="#334155" stroke-width="3"/><line x1="143" y1="67" x2="175" y2="48" stroke="#334155" stroke-width="3"/>';
+      label = "MĂSURARE & TĂIERE";
+    } else if (t.includes("lip") || t.includes("clei") || t.includes("fix") || t.includes("îmbrac")) {
+      icon = '<rect x="130" y="45" width="40" height="22" rx="6" fill="#f59e0b"/><polygon points="170,51 184,56 170,61" fill="#94a3b8"/><circle cx="188" cy="68" r="5" fill="#38bdf8"/>';
+      label = "ASAMBLARE & LIPIRE";
+    } else if (t.includes("decor") || t.includes("panglic") || t.includes("perl") || t.includes("vops") || t.includes("culoare")) {
+      icon = '<path d="M150 38l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#fb7185"/>';
+      label = "DECORARE & FINISAJ";
+    } else if (t.includes("pregăt") || t.includes("spal") || t.includes("curăț")) {
+      icon = '<rect x="128" y="42" width="44" height="34" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/><circle cx="142" cy="59" r="5" fill="#e11d48"/><circle cx="158" cy="59" r="5" fill="#0ea5e9"/>';
+      label = "PREGĂTIRE MATERIALE";
+    }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 115"><rect width="300" height="115" rx="12" fill="#fff1f2"/><rect x="12" y="12" width="276" height="91" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.5"/>' + icon + '<text x="150" y="94" font-family="sans-serif" font-size="11" font-weight="bold" fill="#9f1239" text-anchor="middle">' + label + '</text></svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  idea.steps.forEach((stepText, i) => {
     const div = document.createElement("div");
     div.className = "step-item";
     div.style.flexDirection = "column";
-    const imgPrompt = encodeURIComponent("clean flat vector DIY craft tutorial illustration, cozy pastel style, no text: " + stepText);
-        const baseUrl = "https://image.pollinations.ai" + "/prompt/";
-    const imgUrl = baseUrl + imgPrompt + "?width=600&height=340&nologo=true&seed=" + (i + 15);
-
-    div.innerHTML = `
-      <div style="display:flex; align-items:flex-start; gap:12px; width:100%;">
-        <div class="step-num">${i + 1}</div>
-        <div>${stepText}</div>
-      </div>
-      <img src="${imgUrl}" alt="Pasul ${i + 1}" loading="lazy" style="width:100%; height:170px; object-fit:cover; border-radius:10px; margin-top:10px; display:block; background:#f8fafc;" onerror="this.style.display='none'" />
-    `;
+    const svgUrl = buildStepSVG(stepText, i);
+    div.innerHTML = '<div style="display:flex; align-items:flex-start; gap:12px; width:100%;"><div class="step-num">' + (i + 1) + '</div><div>' + stepText + '</div></div><img src="' + svgUrl + '" alt="Pasul ' + (i + 1) + '" style="width:100%; height:115px; object-fit:contain; border-radius:10px; margin-top:10px; display:block;" />';
     div.onclick = () => div.classList.toggle("done");
     stepsEl.appendChild(div);
   });
+
 
       document.getElementById("modal-tip").innerHTML = `<strong>💡 Sfat de atelier:</strong> ${idea.tip}`;
       document.getElementById("tutorial-modal").classList.add("open");
