@@ -801,25 +801,64 @@
 
       const stepsEl = document.getElementById("modal-steps");
       stepsEl.innerHTML = "";
-          function buildStepSVG(stepText, index) {
-    const t = stepText.toLowerCase();
-    let icon = '<circle cx="150" cy="60" r="24" fill="#fb7185" opacity="0.2"/><path d="M138 60l8 8 16-16" stroke="#e11d48" stroke-width="4" fill="none" stroke-linecap="round"/>';
-    let label = "ETAPA " + (index + 1);
-    if (t.includes("taie") || t.includes("decup") || t.includes("măsoar") || t.includes("foarfec")) {
-      icon = '<circle cx="135" cy="48" r="10" stroke="#e11d48" stroke-width="3" fill="none"/><circle cx="135" cy="72" r="10" stroke="#e11d48" stroke-width="3" fill="none"/><line x1="143" y1="53" x2="175" y2="72" stroke="#334155" stroke-width="3"/><line x1="143" y1="67" x2="175" y2="48" stroke="#334155" stroke-width="3"/>';
-      label = "MĂSURARE & TĂIERE";
-    } else if (t.includes("lip") || t.includes("clei") || t.includes("fix") || t.includes("îmbrac")) {
-      icon = '<rect x="130" y="45" width="40" height="22" rx="6" fill="#f59e0b"/><polygon points="170,51 184,56 170,61" fill="#94a3b8"/><circle cx="188" cy="68" r="5" fill="#38bdf8"/>';
-      label = "ASAMBLARE & LIPIRE";
-    } else if (t.includes("decor") || t.includes("panglic") || t.includes("perl") || t.includes("vops") || t.includes("culoare")) {
-      icon = '<path d="M150 38l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#fb7185"/>';
-      label = "DECORARE & FINISAJ";
-    } else if (t.includes("pregăt") || t.includes("spal") || t.includes("curăț")) {
-      icon = '<rect x="128" y="42" width="44" height="34" rx="8" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/><circle cx="142" cy="59" r="5" fill="#e11d48"/><circle cx="158" cy="59" r="5" fill="#0ea5e9"/>';
-      label = "PREGĂTIRE MATERIALE";
+              function buildStepSVG(stepText, index) {
+      const t = stepText.toLowerCase();
+
+      if (t.includes("8 cm") && t.includes("11 cm") && t.includes("14 cm")) {
+        return `<svg viewBox="0 0 300 130" style="width:100%;height:120px;">
+          <rect x="35" y="55" width="38" height="52" fill="#D2B48C" stroke="#8B5A2B" stroke-width="1.5"/>
+          <rect x="35" y="18" width="38" height="37" fill="#F3E5D8" stroke="#8B5A2B" stroke-dasharray="3,3"/>
+          <line x1="25" y1="55" x2="83" y2="55" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="54" y="85" font-size="11" fill="#4A2E15" text-anchor="middle" font-weight="bold">8 cm</text>
+          <text x="54" y="121" font-size="9.5" fill="#E11D48" text-anchor="middle" font-weight="bold">✂ Taie la 8 cm</text>
+
+          <rect x="131" y="40" width="38" height="67" fill="#D2B48C" stroke="#8B5A2B" stroke-width="1.5"/>
+          <rect x="131" y="18" width="38" height="22" fill="#F3E5D8" stroke="#8B5A2B" stroke-dasharray="3,3"/>
+          <line x1="121" y1="40" x2="179" y2="40" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="150" y="78" font-size="11" fill="#4A2E15" text-anchor="middle" font-weight="bold">11 cm</text>
+          <text x="150" y="121" font-size="9.5" fill="#E11D48" text-anchor="middle" font-weight="bold">✂ Taie la 11 cm</text>
+
+          <rect x="227" y="24" width="38" height="83" fill="#D2B48C" stroke="#8B5A2B" stroke-width="1.5"/>
+          <line x1="217" y1="24" x2="275" y2="24" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,2"/>
+          <text x="246" y="70" font-size="11" fill="#4A2E15" text-anchor="middle" font-weight="bold">14 cm</text>
+          <text x="246" y="121" font-size="9.5" fill="#E11D48" text-anchor="middle" font-weight="bold">✂ Taie la 14 cm</text>
+        </svg>`;
+      }
+
+      if (t.includes("15–16 cm") || t.includes("surplusul de 1 cm")) {
+        return `<svg viewBox="0 0 300 130" style="width:100%;height:120px;">
+          <rect x="65" y="20" width="170" height="86" fill="#FBCFE8" stroke="#DB2777" stroke-width="1.5"/>
+          <rect x="65" y="34" width="170" height="58" fill="#D2B48C" fill-opacity="0.75" stroke="#8B5A2B" stroke-dasharray="4,2"/>
+          <text x="150" y="67" font-size="11" fill="#4A2E15" text-anchor="middle" font-weight="bold">Lățime hârtie: 15–16 cm</text>
+          <text x="150" y="14" font-size="9.5" fill="#DB2777" text-anchor="middle" font-weight="bold">+1 cm sus (se îndoaie înăuntru)</text>
+          <text x="150" y="119" font-size="9.5" fill="#DB2777" text-anchor="middle" font-weight="bold">+1 cm jos (se îndoaie înăuntru)</text>
+        </svg>`;
+      }
+
+      if (t.includes("1–1,5 cm") || t.includes("contur oval")) {
+        return `<svg viewBox="0 0 300 130" style="width:100%;height:120px;">
+          <ellipse cx="150" cy="60" rx="95" ry="44" fill="#F3E5D8" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,3"/>
+          <circle cx="110" cy="60" r="22" fill="#D2B48C" stroke="#8B5A2B" stroke-width="1.5"/>
+          <circle cx="150" cy="60" r="22" fill="#D2B48C" stroke="#8B5A2B" stroke-width="1.5"/>
+          <circle cx="190" cy="60" r="22" fill="#D2B48C" stroke="#8B5A2B" stroke-width="1.5"/>
+          <text x="150" y="120" font-size="9.5" fill="#E11D48" text-anchor="middle" font-weight="bold">✂ Taie pe linia punctată (+1,5 cm margine)</text>
+        </svg>`;
+      }
+
+      let icon = '<circle cx="150" cy="60" r="24" fill="#F472B6"/>';
+      let label = "ETAPA " + (index + 1);
+      if (t.includes("taie") || t.includes("decup") || t.includes("măsoar")) {
+        icon = '<rect x="75" y="25" width="150" height="65" rx="4" fill="#FFF" stroke="#9CA3AF" stroke-width="1.5"/><line x1="75" y1="58" x2="225" y2="58" stroke="#E11D48" stroke-width="2" stroke-dasharray="5,3"/><rect x="75" y="25" width="150" height="14" fill="#FDE68A" stroke="#D97706" stroke-width="1"/><text x="150" y="35" font-size="8.5" fill="#92400E" text-anchor="middle" font-weight="bold">0   1   2   3   4   5   6   7   8 cm</text><text x="150" y="78" font-size="9.5" fill="#E11D48" text-anchor="middle" font-weight="bold">✂ Măsoară și taie pe linia punctată</text>';
+        label = "MĂSURARE & TĂIERE";
+      } else if (t.includes("lip") || t.includes("clei")) {
+        icon = '<rect x="130" y="45" width="40" height="22" rx="6" fill="#F59E0B"/><polygon points="170,51 182,56 170,61" fill="#9CA3AF"/><circle cx="188" cy="64" r="4" fill="#38BDF8"/>';
+        label = "ASAMBLARE & LIPIRE";
+      } else if (t.includes("decor") || t.includes("panglic")) {
+        icon = '<path d="M150 38l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z" fill="#EC4899"/>';
+        label = "DECORARE & FINISAJ";
+      }
+      return `<svg viewBox="0 0 300 130" style="width:100%;height:120px;">${icon}<text x="150" y="118" font-size="11" font-weight="bold" fill="#831843" text-anchor="middle">${label}</text></svg>`;
     }
-        return '<svg viewBox="0 0 300 105" style="width:100%; height:105px; border-radius:10px; margin-top:10px; display:block; background:#fff1f2; border:1.5px solid #fecdd3;">' + icon + '<text x="150" y="92" font-family="sans-serif" font-size="11" font-weight="bold" fill="#9f1239" text-anchor="middle">' + label + '</text></svg>';
-  }
 
   idea.steps.forEach((stepText, i) => {
     const div = document.createElement("div");
