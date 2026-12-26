@@ -801,13 +801,24 @@
 
       const stepsEl = document.getElementById("modal-steps");
       stepsEl.innerHTML = "";
-      idea.steps.forEach((stepText, i) => {
-        const div = document.createElement("div");
-        div.className = "step-item";
-        div.innerHTML = `<div class="step-num">${i + 1}</div> <div class="step-text" style="font-size:0.93rem; line-height:1.45;">${stepText}</div>`;
-        div.onclick = () => div.classList.toggle("done");
-        stepsEl.appendChild(div);
-      });
+        idea.steps.forEach((stepText, i) => {
+    const div = document.createElement("div");
+    div.className = "step-item";
+    div.style.flexDirection = "column";
+    const imgPrompt = encodeURIComponent("clean flat vector DIY craft tutorial illustration, cozy pastel style, no text: " + stepText);
+        const baseUrl = "https://pollinations.ai" + "/prompt/";
+    const imgUrl = baseUrl + imgPrompt + "?width=600&height=340&nologo=true&seed=" + (i + 15);
+
+    div.innerHTML = `
+      <div style="display:flex; align-items:flex-start; gap:12px; width:100%;">
+        <div class="step-num">${i + 1}</div>
+        <div>${stepText}</div>
+      </div>
+      <img src="${imgUrl}" alt="Pasul ${i + 1}" loading="lazy" style="width:100%; height:170px; object-fit:cover; border-radius:10px; margin-top:10px; display:block; background:#f8fafc;" onerror="this.style.display='none'" />
+    `;
+    div.onclick = () => div.classList.toggle("done");
+    stepsEl.appendChild(div);
+  });
 
       document.getElementById("modal-tip").innerHTML = `<strong>💡 Sfat de atelier:</strong> ${idea.tip}`;
       document.getElementById("tutorial-modal").classList.add("open");
